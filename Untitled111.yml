@@ -1,73 +1,241 @@
-port: 7891
-socks-port: 7892
+port: 7892
+socks-port: 7891
 mixed-port: 7890
 redir-port: 9797
-bind-address: "*"
-lan-allowed-ips:
-- 0.0.0.0/0
-- ::/0
-lan-disallowed-ips:
-- 192.168.0.3/32
-skip-auth-prefixes:
-- 127.0.0.1/8
-- ::1/128
+tproxy-port: 9898
+mode: rule
 ipv6: true
 allow-lan: true
-tcp-concurrent: true
-unified-delay: false
-geo-update-interval: 24 
-keep-alive-interval: 15
-keep-alive-idle: 15
-disable-keep-alive: true
-interface-name: ""
-# mode: global 
 log-level: debug
-find-process-mode: always
+external-controller: 127.0.0.1:9090
+external-controller-tls: 127.0.0.1:9443 
+secret: "0000" 
 external-controller-cors:
-allow-origins:
-allow-private-network: true
+  allow-origins:
+    - http://127.0.0.1:9090
+    - https://127.0.0.1:9090
+    - http://localhost:9090
+    - https://localhost:9090
+  allow-private-network: false
+
 external-controller-unix: mihomo.sock
 external-controller-pipe: \\.\pipe\mihomo
-external-controller-tls: 127.0.0.1:9091
-external-controller: 127.0.0.1:9090 
-external-ui: ui
-external-ui-url: "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
-external-ui-name:
-
+external-controller-routing-mark: 0
+external-ui: das
+# external-ui-name: xd
+external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip"
+external-doh-server: /dns-query
+keep-alive-interval: 30
+find-process-mode: strict
+skip-auth-prefixes: 
+  - 127.0.0.1/8
+  - ::1/128
+lan-allowed-ips: 
+  - 0.0.0.0/0
+  - ::/0
+lan-disallowed-ips:
+  - 192.168.0.3/32
+unified-delay: false
+tcp-concurrent: true
+geodata-mode: true
+geodata-loader: standard
+geo-auto-update: true
+geo-update-interval: 24
+etag-support: true
 geox-url:
-  geoip: "https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat"
-  geosite: "https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat"
-  mmdb: "https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/geoip.metadb"
-  asn: "https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/geolite2/GeoLite2-ASN.mmdb"
-  
+  GeoIP: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat
+  GeoSite: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat
+  mmdb: https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/geoip.metadb
+  ANS: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/geolite2/GeoLite2-ASN.mmdb
 
-hosts:
-   '*.clash.dev': 127.0.0.1
-   '.dev': 127.0.0.1
-   'alpha.clash.dev': '::1'
-   '+.workers.dev': 162.159.36.1
-   '+.buildtest.site': 162.159.36.1
-   'blog.buildtest.site': 162.159.36.1
-   'googledrive.buildtest.site': 162.159.36.1
-   'node.buildtest.site': 162.159.36.1
-   'proxy.buildtest.site': 162.159.36.1
-   'cproxy.buildtest.site': 162.159.36.1
-   'google.ns.buildtest.site': 162.159.36.1
-   'CloudFlare-Warp.ns.buildtest.site': 162.159.36.1
-   'adguard.ns.buildtest.site': 162.159.36.1
-   'dns.alidns.com': 223.5.5.5
-   'dns.tuna.tsinghua.edu.cn': 101.6.6.6
+profile:
+  store-selected: true
+  store-fake-ip: true
+experimental:
+  quic-go-disable-gso: false
+  quic-go-disable-ecn: false
+ntp:
+  enable: false
+  write-to-system: false
+  server: ntp.aliyun.com
+  port: 123
+  interval: 30
+
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+        - '80'
+        - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+        - '443'
+        - '8443'
+    QUIC:
+      ports:
+        - '443'
+        - '8443'
+  force-domain:
+    - +.google.com
+    - +.youtube.com
+    - +.telegram.org
+    - +.openai.com
+    - +.anthropic.com
+    - +.claude.ai
+    - +.claude.com
+    - +.claude.dev
+    - +.claudeusercontent.com
+    - +.twitter.com
+    - +.x.com
+    - +.googlevideo.com
+    - +.ytimg.com
+    - +.chatgpt.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:b28:f23d::/48
+    - 2001:b28:f23f::/48
+    - 2001:67c:4e8::/48
+  skip-domain:
+ #   - geosite:ir
+ #   - geosite:geolocation-cn
+  #  - geosite:category-ads-all
+ #   - geosite:category-games-cn
+    - +.gstatic.com
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.captive.apple.com
+    - +.router.asus.com
+    - +.tplogin.cn
+    - +.hiwifi.com
+    - +.phicomm.me
+    - +.local
+    - +.lan
+    - +.home.arpa
+    - +.unionpay.com
+    - +.95516.com
+    - +.alipay.com
+    - +.alipayobjects.com
+    - +.tenpay.com
+    - +.wechatpay.cn
+    - +.abchina.com
+    - +.abchina.com.cn
+    - +.icbc.com.cn
+    - +.ccb.com
+    - +.boc.cn
+    - +.bankofchina.com
+    - +.cmbchina.com
+    - +.bankcomm.com
+    - +.psbc.com
+    - +.spdb.com.cn
+    - +.cib.com.cn
+    - +.cmbc.com.cn
+    - +.pingan.com
+    - +.cgbchina.com.cn
+    - +.hxb.com.cn
+    - +.cebbank.com
+    - +.citicbank.com
+    - +.ecitic.com
+    - +.gfbazc.com
+    - +.fzuol.com
+    - +.netsunion.org.cn
+    - +.tongdun.net
+    - +.ishumei.com
+    - +.geetest.com
+    - +.trustdevice.net
+    - +.rongcloud.cn
+    - +.rongcloud.com
+    - +.umeng.com
+    - +.umengcloud.com
+    - +.tongduncdn.com
+    - +.dingxiangyun.com
+    - +.dingxiangyun.cn
+    - +.rong360.com
+    - +.99bill.com
+    - +.chinapay.com
+    - +.yeepay.com
+    - +.jdpay.com
+    - +.unionpaysecure.com
+    - +.pingan.com.cn
+    - +.aegis.qq.com
+    - +.riskradar.net
+    - +.cpic.com.cn
+    - +.zhongan.com
+    - +.eastmoney.com
+    - +.htsc.com.cn
+    - +.gtja.com
+    - +.jpush.cn
+    - +.jpush.io
+    - +.jiguang.cn
+    - +.weixin.qq.com
+    - +.wx.qq.com
+    - +.servicewechat.com
+    - +.12306.cn
+    - +.railway12306.cn
+    - +.chinatax.gov.cn
+    - +.fuwu.nhsa.gov.cn
+    - +.gjzwfw.gov.cn
+    - +.xiaojukeji.com
+    - +.didichuxing.com
+    - +.work.weixin.qq.com
+    - +.meeting.tencent.com
+    - +.taobao.com
+    - +.jd.com
+    - +.pinduoduo.com
+    - +.meituan.com
+    - +.dianping.com
+    - +.ele.me
+    - +.amap.com
+    - +.baidu.com
+    - +.xiaohongshu.com
+    - +.kuaishou.com
+    - +.163.com
+    - +.weibo.com
+    - +.zhihu.com
+    - +.ctrip.com
+    - +.qunar.com
+    - +.sf-express.com
+    - +.dingtalk.com
+    - +.feishu.cn
+    - +.xuexi.cn
+    - +.chsi.com.cn
+tun:
+  enable: true
+  stack: mips
+  congestion-controller: bbr
+  auto-route: true
+  strict-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  dns-hijack:
+    - 0.0.0.0:53
+  udp-timeout: 300
+  route-exclude-address:
+    - 127.0.0.0/8
+    - ::1/128
 
 dns:
   enable: true
   ipv6: true
   prefer-h3: true
-  listen: 0.0.0.0:1053
+  listen: 0.0.0.0:5591
   use-hosts: true
   enhanced-mode: fake-ip
   fake-ip-range: 28.0.0.0/8
   default-nameserver:
-    - 114.114.114.114:53
+    - 127.0.0.1:5591
     - 180.76.76.76:53
     - 119.29.29.29:53
     - 223.5.5.5:53
@@ -6310,16 +6478,26 @@ proxies:
 proxy-groups:
   - name: Foreign agents
     type: select
-    exclude-type: Direct, Reject, RejectDrop, Compatible, Pass, PassRule, Rematch, Dns, Relay, Selector, Fallback, URLTest, LoadBalance, Smart, Shadowsocks, ShadowsocksR, Snell, Trojan, Ssh, Masque, TrustTunnel, ShadowQuic, OpenVPN, Tailscale, ZeroTier, EasyTier, GostRelay
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
-    include-all-proxies: true
-    include-all-providers: true
+ #   include-all-proxies: true
+ #   include-all-providers: true
     proxies:
       - CF-Warp
       - FallBack
       - Load Balancer
       - Remote
+      - Foreign select
+      
+  - name: Foreign select
+    type: select
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
+#    filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
+    include-all-proxies: true
+    include-all-providers: true
+    proxies:
 
+      
   - name: Remote
     type: load-balance
     proxies:
@@ -6334,7 +6512,7 @@ proxy-groups:
   - name: FallBack
     type: fallback
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
-    exclude-type: Direct, Reject, RejectDrop, Compatible, Pass, PassRule, Rematch, Dns, Relay, Selector, Fallback, URLTest, LoadBalance, Smart, Shadowsocks, ShadowsocksR, Snell, Trojan, Ssh, Masque, TrustTunnel, ShadowQuic, OpenVPN, Tailscale, ZeroTier, EasyTier, GostRelay
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     include-all-proxies: true
     include-all-providers: true
     use:
@@ -6345,7 +6523,7 @@ proxy-groups:
   - name: CF-Warp
     type: url-test
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
-    exclude-type: Direct, Reject, RejectDrop, Compatible, Pass, PassRule, Rematch, Dns, Relay, Selector, Fallback, URLTest, LoadBalance, Smart, Shadowsocks, ShadowsocksR, Snell, Trojan, Ssh, Masque, TrustTunnel, ShadowQuic, OpenVPN, Tailscale, ZeroTier, EasyTier, GostRelay
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     include-all-proxies: true
     include-all-providers: true
     use:
@@ -6372,7 +6550,7 @@ proxy-groups:
     url: https://lab.skk.moe/test-204
     interval: "10"
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
-    exclude-type: Direct, Reject, RejectDrop, Compatible, Pass, PassRule, Rematch, Dns, Relay, Selector, Fallback, URLTest, LoadBalance, Smart, Shadowsocks, ShadowsocksR, Snell, Trojan, Ssh, Masque, TrustTunnel, ShadowQuic, OpenVPN, Tailscale, ZeroTier, EasyTier, GostRelay
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     strategy: round-robin
     # consistent-hashing 同域名同连接
     # round-robin 随机连接
